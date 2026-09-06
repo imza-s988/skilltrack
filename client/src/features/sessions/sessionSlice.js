@@ -44,7 +44,7 @@ export const deleteSession = createAsyncThunk(
     async (id, { rejectWithValue }) => {
         try {
             await axios.delete(`/sessions/${id}`);
-            return id; 
+            return id;
         } catch (error) {
             return rejectWithValue(
                 error.response?.data?.message || "Failed to delete session"
